@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>年度绩效求签</title>
+  <!-- Open Graph 社交分享元标签 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="年度绩效求签" />
+  <meta property="og:description" content="诚心摇一摇，测测你的年度绩效" />
+  <meta name="description" content="诚心摇一摇，测测你的年度绩效" />
+  <meta name="theme-color" content="#140c07" />
+  <style>
+    :root {
+      --bg-dark: #140c07;
+      --bg-wood-mid: #28160c;
+      --bg-wood-light: #3e2212;
+      --gold-soft: #e7cfa0;
+      --gold-dim: rgba(231, 207, 160, 0.62);
+      --gold-bright: #f4dfB2;
+      --paper-base: #efe1c4;
+      --ink-dark: #2c2019;
+      --ink-muted: #5c4b3c;
+      --cinnabar: #9e2a22;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --font-calligraphy: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: var(--font-serif);
+      color: var(--gold-soft);
+      touch-action: manipulation;
+    }
+
+    /* 深色胡桃木桌面背景 */
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(clamp(18px, 3.6vh, 40px) + env(safe-area-inset-top, 0px)) 20px calc(clamp(20px, 4vh, 44px) + env(safe-area-inset-bottom, 0px));
+      background:
+        radial-gradient(ellipse 68% 54% at 50% 24%, rgba(255, 206, 136, 0.16) 0%, rgba(186, 118, 56, 0.06) 44%, rgba(0, 0, 0, 0) 74%),
+        radial-gradient(ellipse 90% 42% at 50% 82%, rgba(92, 49, 24, 0.42) 0%, rgba(28, 15, 8, 0.85) 68%, #0e0704 100%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 214, 168, 0.015) 0px,
+          rgba(255, 214, 168, 0.015) 2px,
+          transparent 2px,
+          transparent 11px,
+          rgba(0, 0, 0, 0.14) 11px,
+          rgba(0, 0, 0, 0.14) 14px,
+          transparent 14px,
+          transparent 29px
+        ),
+        linear-gradient(180deg, #1b1009 0%, #24140b 48%, #160c06 100%);
+      overflow: hidden;
+    }
+
+    /* 桌面远近景柔和暗角 */
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 48%, rgba(4, 2, 1, 0.68) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.5) 100%);
+      z-index: 1;
+    }
+
+    /* 顶部暖光光柱 */
+    .spotlight {
+      position: absolute;
+      top: -12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 135vw);
+      height: 78%;
+      pointer-events: none;
+      z-index: 1;
+      background: conic-gradient(
+        from 154deg at 50% 0%,
+        rgba(255, 210, 148, 0) 0deg,
+        rgba(255, 210, 148, 0.09) 18deg,
+        rgba(255, 224, 176, 0.14) 26deg,
+        rgba(255, 210, 148, 0.08) 34deg,
+        rgba(255, 210, 148, 0) 52deg
+      );
+      filter: blur(18px);
+    }
+
+    /* 桌面地平线微光 */
+    .table-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(255, 198, 132, 0.05) 0%, rgba(255, 198, 132, 0) 12%, rgba(0, 0, 0, 0.25) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 1px,
+          transparent 1px,
+          transparent 9px
+        );
+      border-top: 1px solid rgba(255, 212, 158, 0.05);
+    }
+
+    /* 漂浮光尘层 */
+    .dust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .dust-mote {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 188, 0.9) 0%, rgba(255, 210, 140, 0.25) 55%, rgba(255, 210, 140, 0) 100%);
+      opacity: 0;
+      animation: floatDust linear infinite;
+    }
+
+    @keyframes floatDust {
+      0% {
+        transform: translate3d(0, 14px, 0) scale(0.7);
+        opacity: 0;
+      }
+      18% {
+        opacity: var(--mote-opacity, 0.45);
+      }
+      80% {
+        opacity: var(--mote-opacity, 0.35);
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 18px), -86px, 0) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* 右上角静音按钮 */
+    .sound-btn {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      z-index: 30;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(231, 207, 160, 0.28);
+      background: rgba(24, 13, 7, 0.62);
+      color: var(--gold-soft);
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .sound-btn:hover {
+      background: rgba(46, 25, 13, 0.8);
+      border-color: rgba(231, 207, 160, 0.56);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.94);
+    }
+
+    .sound-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* 顶部标题区 */
+    .header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin-top: clamp(4px, 1.4vh, 14px);
+    }
+
+    .title {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(2rem, 7.2vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      background: linear-gradient(180deg, #fae9c6 0%, #dfc088 58%, #b88c4a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.68));
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: clamp(0.84rem, 2.8vw, 0.98rem);
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      color: var(--gold-dim);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 中央签筒舞台 */
+    .stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .cylinder-wrap {
+      position: relative;
+      width: clamp(208px, 54vw, 276px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transform: translateY(clamp(8px, 2vh, 22px));
+    }
+
+    /* 底部接触阴影 */
+    .container-shadow {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 78%;
+      height: 36px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.56) 42%, rgba(0, 0, 0, 0) 74%);
+      filter: blur(5px);
+      pointer-events: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .container-shadow::after {
+      content: "";
+      position: absolute;
+      inset: 6px 14% 4px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      filter: blur(2px);
+    }
+
+    .cylinder-wrap.is-shaking-left .container-shadow {
+      transform: translateX(-58%) scale(0.92, 0.88);
+      opacity: 0.78;
+    }
+
+    .cylinder-wrap.is-shaking-right .container-shadow {
+      transform: translateX(-42%) scale(0.92, 0.88);
+      opacity: 0.78;
+    }
+
+    /* 可交互签筒主体 */
+    .lot-container {
+      position: relative;
+      width: 100%;
+      cursor: pointer;
+      outline: none;
+      transform-origin: 50% 88%;
+      will-change: transform;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.58));
+      touch-action: manipulation;
+    }
+
+    .lot-container:focus-visible {
+      filter: drop-shadow(0 0 18px rgba(240, 204, 138, 0.45)) drop-shadow(0 18px 26px rgba(0, 0, 0, 0.58));
+    }
+
+    .lot-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* 左右交替摇签动画 */
+    .lot-container.is-shaking-left {
+      animation: shakeLeft 0.3s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+
+    .lot-container.is-shaking-right {
+      animation: shakeRight 0.3s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+
+    @keyframes shakeLeft {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      24% { transform: translate3d(-11px, -10px, 0) rotate(-13deg); }
+      58% { transform: translate3d(6px, -4px, 0) rotate(5.5deg); }
+      82% { transform: translate3d(-2px, -1px, 0) rotate(-2deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+
+    @keyframes shakeRight {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      24% { transform: translate3d(11px, -10px, 0) rotate(13deg); }
+      58% { transform: translate3d(-6px, -4px, 0) rotate(-5.5deg); }
+      82% { transform: translate3d(2px, -1px, 0) rotate(2deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+
+    /* 单根竹签碰撞抖动过渡 */
+    .stick-item {
+      transition: transform 0.16s cubic-bezier(0.25, 0.9, 0.35, 1);
+      will-change: transform;
+    }
+
+    /* 跃出翻转的特写落签 */
+    .drawn-stick {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      width: 16px;
+      height: 158px;
+      margin-left: -8px;
+      z-index: 18;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: 50% 65%;
+      will-change: transform, opacity;
+    }
+
+    .drawn-stick.is-rising {
+      opacity: 1;
+      animation: stickLeapFlip 1.05s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+    }
+
+    @keyframes stickLeapFlip {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) rotate(0deg) scale(0.95);
+      }
+      14% {
+        opacity: 1;
+      }
+      52% {
+        opacity: 1;
+        transform: translate3d(18px, -172px, 0) rotate(22deg) scale(1.06);
+      }
+      78% {
+        opacity: 1;
+        transform: translate3d(42px, -98px, 0) rotate(68deg) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(58px, -24px, 0) rotate(102deg) scale(0.98);
+      }
+    }
+
+    .drawn-stick-glow {
+      position: absolute;
+      inset: -14px -18px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(255, 224, 158, 0.55) 0%, rgba(255, 200, 120, 0) 70%);
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    .drawn-stick-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(90deg, #b88c4d 0%, #ead2a0 34%, #d5b071 72%, #9a7038 100%);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(92, 56, 20, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .drawn-stick-tip {
+      width: 100%;
+      height: 26px;
+      background: linear-gradient(90deg, #751710 0%, #b72e21 38%, #8f1f16 78%, #63110b 100%);
+      border-bottom: 1px solid rgba(56, 10, 6, 0.55);
+    }
+
+    .drawn-stick-mark {
+      margin-top: 20px;
+      writing-mode: vertical-rl;
+      font-family: var(--font-calligraphy);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: rgba(74, 42, 18, 0.82);
+    }
+
+    /* 底部极简提示 */
+    .footer-hint {
+      position: relative;
+      z-index: 10;
+      font-size: clamp(0.76rem, 2.5vw, 0.86rem);
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: rgba(231, 207, 160, 0.44);
+      text-align: center;
+    }
+
+    /* 宣纸结果签文弹窗 */
+    .result-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      background: rgba(8, 4, 2, 0.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.34s ease, visibility 0.34s ease;
+    }
+
+    .result-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .paper-card {
+      position: relative;
+      width: min(370px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 3px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.55) 0%, rgba(255, 250, 238, 0) 60%),
+        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(132, 94, 48, 0.24) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(128, 92, 48, 0.028) 0px,
+          rgba(128, 92, 48, 0.028) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(155deg, #f5ecd8 0%, #efe1c4 52%, #e4d0a8 100%);
+      box-shadow:
+        0 26px 68px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(176, 138, 86, 0.45),
+        inset 0 0 28px rgba(136, 96, 48, 0.16);
+      transform: translateY(22px) scale(0.94);
+      transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.32, 1);
+    }
+
+    .result-modal.is-open .paper-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .paper-outer {
+      border: 2px solid rgba(158, 42, 34, 0.78);
+      padding: 5px;
+    }
+
+    .paper-inner {
+      position: relative;
+      border: 1px solid rgba(158, 42, 34, 0.42);
+      padding: 24px 20px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lot-rank {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: #8f2d25;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(143, 45, 37, 0.35);
+      min-width: 112px;
+    }
+
+    .lot-label {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: rgba(92, 75, 60, 0.8);
+    }
+
+    .grade-display {
+      margin: 6px 0 8px;
+      font-family: var(--font-calligraphy);
+      font-size: clamp(4.6rem, 18vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+    }
+
+    .grade-C {
+      color: #4d4a46;
+      text-shadow: 0 2px 8px rgba(45, 40, 35, 0.14);
+    }
+
+    .grade-Bm {
+      color: #7a5430;
+      text-shadow: 0 2px 8px rgba(96, 62, 28, 0.16);
+    }
+
+    .grade-Bp {
+      color: #9c3024;
+      text-shadow: 0 2px 10px rgba(140, 42, 30, 0.18);
+    }
+
+    .grade-A {
+      color: #a8281c;
+      text-shadow: 0 3px 12px rgba(168, 40, 28, 0.22);
+    }
+
+    .grade-Ap {
+      background: linear-gradient(145deg, #8c6220 0%, #c99738 44%, #7d5416 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(158, 114, 38, 0.26));
+    }
+
+    .paper-divider {
+      width: 78%;
+      height: 1px;
+      margin: 10px 0 16px;
+      background: linear-gradient(90deg, rgba(158, 42, 34, 0) 0%, rgba(158, 42, 34, 0.45) 25%, rgba(158, 42, 34, 0.45) 75%, rgba(158, 42, 34, 0) 100%);
+    }
+
+    /* 传统四句签诗 */
+    .lot-poem {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(1.08rem, 3.6vw, 1.24rem);
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: #2c2019;
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    /* 白话解签 */
+    .lot-meaning {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      line-height: 1.72;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      max-width: 28ch;
+    }
+
+    /* 仿古红色印章 */
+    .seal-stamp {
+      position: absolute;
+      right: 12px;
+      bottom: 98px;
+      width: 42px;
+      height: 42px;
+      border: 2px solid rgba(168, 38, 30, 0.78);
+      border-radius: 2px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      align-items: center;
+      justify-items: center;
+      font-family: var(--font-calligraphy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(168, 38, 30, 0.82);
+      transform: rotate(-10deg);
+      pointer-events: none;
+      opacity: 0.86;
+    }
+
+    /* 底部三按钮操作栏 */
+    .card-actions {
+      margin-top: 20px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 10px 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.76rem, 2.8vw, 0.84rem);
+      letter-spacing: 0.08em;
+      border-radius: 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .action-btn-secondary {
+      color: #3d2415;
+      background: rgba(255, 249, 238, 0.62);
+      border: 1px solid rgba(138, 86, 48, 0.52);
+      box-shadow: 0 2px 6px rgba(28, 15, 8, 0.1);
+    }
+
+    .action-btn-secondary:hover {
+      background: rgba(255, 250, 240, 0.92);
+      border-color: rgba(138, 86, 48, 0.82);
+    }
+
+    .action-btn-primary {
+      color: #f4e8ce;
+      background: linear-gradient(180deg, #4b2d1c 0%, #311c11 100%);
+      border: 1px solid rgba(112, 74, 42, 0.85);
+      box-shadow: 0 3px 10px rgba(28, 15, 8, 0.26), inset 0 1px 0 rgba(255, 224, 178, 0.16);
+    }
+
+    .action-btn-primary:hover {
+      background: linear-gradient(180deg, #5a3723 0%, #3c2215 100%);
+    }
+
+    /* 签文图片长按保存预览弹窗 */
+    .poster-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 3, 1, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .poster-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .poster-img {
+      max-width: min(330px, 84vw);
+      max-height: 72dvh;
+      border-radius: 4px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.78);
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+
+    .poster-tip {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      color: rgba(242, 219, 176, 0.88);
+      text-align: center;
+    }
+
+    .poster-close {
+      margin-top: 14px;
+      padding: 8px 26px;
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      letter-spacing: 0.2em;
+      padding-left: calc(26px + 0.2em);
+      color: #f4e8ce;
+      background: rgba(58, 34, 19, 0.82);
+      border: 1px solid rgba(217, 184, 124, 0.45);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    /* 轻量 Toast 提示 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      z-index: 100;
+      transform: translate(-50%, 16px);
+      padding: 10px 20px;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      color: #f6e7c8;
+      background: rgba(28, 16, 9, 0.92);
+      border: 1px solid rgba(217, 184, 124, 0.42);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="table-horizon" aria-hidden="true"></div>
+    <div class="dust-layer" id="dustLayer" aria-hidden="true"></div>
+
+    <!-- 音效开关按钮 -->
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="切换音效开关" title="音效开关">
+      <svg id="soundIconOn" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="soundIconOff" class="is-hidden" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- 顶部标题 -->
+    <header class="header">
+      <h1 class="title">年度绩效求签</h1>
+      <p class="subtitle" id="hintText">诚心摇一摇，自见分晓</p>
+    </header>
+
+    <!-- 中央立体竹木签筒 -->
+    <section class="stage" aria-label="抽签区域">
+      <div class="cylinder-wrap" id="cylinderWrap">
+        <div class="container-shadow" id="containerShadow" aria-hidden="true"></div>
+
+        <!-- 跃出翻转落签 -->
+        <div class="drawn-stick" id="drawnStick" aria-hidden="true">
+          <div class="drawn-stick-glow"></div>
+          <div class="drawn-stick-body">
+            <div class="drawn-stick-tip"></div>
+            <div class="drawn-stick-mark">绩效灵签</div>
+          </div>
+        </div>
+
+        <!-- 可点击签筒 -->
+        <div class="lot-container" id="lotContainer" role="button" tabindex="0" aria-label="点击摇动签筒抽取年度绩效">
+          <svg class="lot-svg" viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <!-- 签筒内壁深邃阴影 -->
+              <radialGradient id="interiorGrad" cx="50%" cy="58%" r="58%">
+                <stop offset="0%" stop-color="#0a0402" />
+                <stop offset="68%" stop-color="#190b05" />
+                <stop offset="100%" stop-color="#351b0e" />
+              </radialGradient>
+
+              <!-- 签筒口沿立体木纹渐变 -->
+              <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3a1e10" />
+                <stop offset="28%" stop-color="#8b5431" />
+                <stop offset="50%" stop-color="#a86a3e" />
+                <stop offset="76%" stop-color="#5d3219" />
+                <stop offset="100%" stop-color="#2c150a" />
+              </linearGradient>
+
+              <!-- 筒身红木/老竹立体光照渐变 -->
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#210f07" />
+                <stop offset="14%" stop-color="#3f2010" />
+                <stop offset="32%" stop-color="#7c4726" />
+                <stop offset="44%" stop-color="#8f542f" />
+                <stop offset="64%" stop-color="#4e2814" />
+                <stop offset="86%" stop-color="#241007" />
+                <stop offset="96%" stop-color="#33180b" />
+                <stop offset="100%" stop-color="#1d0d06" />
+              </linearGradient>
+
+              <!-- 筒身纵向环境光影 -->
+              <linearGradient id="bodyVerticalShade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255, 214, 162, 0.14)" />
+                <stop offset="12%" stop-color="rgba(0, 0, 0, 0)" />
+                <stop offset="78%" stop-color="rgba(0, 0, 0, 0.1)" />
+                <stop offset="100%" stop-color="rgba(0, 0, 0, 0.42)" />
+              </linearGradient>
+
+              <!-- 筒身柔和高光条 -->
+              <linearGradient id="bodySpecular" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255, 224, 178, 0)" />
+                <stop offset="50%" stop-color="rgba(255, 224, 178, 0.16)" />
+                <stop offset="100%" stop-color="rgba(255, 224, 178, 0)" />
+              </linearGradient>
+
+              <!-- 深铜色加固箍环渐变 -->
+              <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#24190d" />
+                <stop offset="18%" stop-color="#5c4223" />
+                <stop offset="36%" stop-color="#a67e47" />
+                <stop offset="48%" stop-color="#c49b5c" />
+                <stop offset="68%" stop-color="#694b28" />
+                <stop offset="88%" stop-color="#2b1e10" />
+                <stop offset="100%" stop-color="#3f2d18" />
+              </linearGradient>
+
+              <!-- 铜钉高光 -->
+              <radialGradient id="rivetGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f0d59a" />
+                <stop offset="55%" stop-color="#9e763f" />
+                <stop offset="100%" stop-color="#2d1e0d" />
+              </radialGradient>
+
+              <!-- 红底木牌渐变 -->
+              <linearGradient id="plaqueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b1e16" />
+                <stop offset="50%" stop-color="#6b140e" />
+                <stop offset="100%" stop-color="#480c08" />
+              </linearGradient>
+
+              <!-- 木牌金边渐变 -->
+              <linearGradient id="plaqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f2d598" />
+                <stop offset="50%" stop-color="#b68942" />
+                <stop offset="100%" stop-color="#6e4e1e" />
+              </linearGradient>
+
+              <!-- 竹签渐变（亮/中/暗三档营造前后景深） -->
+              <linearGradient id="stickFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b48749" />
+                <stop offset="35%" stop-color="#f0daa8" />
+                <stop offset="72%" stop-color="#d4ad6d" />
+                <stop offset="100%" stop-color="#916730" />
+              </linearGradient>
+              <linearGradient id="stickMid" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#946c36" />
+                <stop offset="38%" stop-color="#d6ba84" />
+                <stop offset="75%" stop-color="#b58d52" />
+                <stop offset="100%" stop-color="#765224" />
+              </linearGradient>
+              <linearGradient id="stickBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6d4c23" />
+                <stop offset="40%" stop-color="#ad8f5d" />
+                <stop offset="78%" stop-color="#8a6839" />
+                <stop offset="100%" stop-color="#533717" />
+              </linearGradient>
+
+              <!-- 朱砂红签头渐变 -->
+              <linearGradient id="tipFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#731710" />
+                <stop offset="36%" stop-color="#c23325" />
+                <stop offset="76%" stop-color="#912016" />
+                <stop offset="100%" stop-color="#5a100a" />
+              </linearGradient>
+              <linearGradient id="tipMid" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#5c110b" />
+                <stop offset="38%" stop-color="#9e251a" />
+                <stop offset="78%" stop-color="#731710" />
+                <stop offset="100%" stop-color="#450b07" />
+              </linearGradient>
+              <linearGradient id="tipBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#450c07" />
+                <stop offset="40%" stop-color="#7b1a12" />
+                <stop offset="80%" stop-color="#56100a" />
+                <stop offset="100%" stop-color="#320704" />
+              </linearGradient>
+
+              <!-- 筒身裁切区域 -->
+              <clipPath id="bodyClip">
+                <path d="M 70 144 A 70 21 0 0 0 210 144 L 204 342 A 64 19 0 0 1 76 342 Z" />
+              </clipPath>
+
+              <!-- 签筒口内部裁切（让竹签自然插入筒中） -->
+              <clipPath id="sticksClip">
+                <path d="M 0 0 H 280 V 144 H 204 A 64 17 0 0 1 76 144 H 0 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- 签筒顶部后沿与内壁 -->
+            <ellipse cx="140" cy="144" rx="70" ry="21" fill="url(#rimGrad)" />
+            <ellipse cx="140" cy="144.5" rx="64" ry="17.2" fill="url(#interiorGrad)" />
+
+            <!-- 24 根错落竹签（由 JS 动态填充） -->
+            <g id="sticksGroup" clip-path="url(#sticksClip)"></g>
+
+            <!-- 筒身主体 -->
+            <path d="M 70 144 A 70 21 0 0 0 210 144 L 204 342 A 64 19 0 0 1 76 342 Z" fill="url(#bodyGrad)" />
+
+            <!-- 细微木纹与竹节高光 -->
+            <g clip-path="url(#bodyClip)">
+              <rect x="110" y="140" width="28" height="225" fill="url(#bodySpecular)" />
+              <g stroke="rgba(18, 7, 2, 0.24)" stroke-width="1" fill="none">
+                <path d="M 84 146 Q 82 246 87 354" />
+                <path d="M 96 150 Q 98 242 99 356" />
+                <path d="M 108 154 Q 106 250 110 358" />
+                <path d="M 122 158 Q 124 252 123 360" />
+                <path d="M 136 160 Q 134 256 137 362" />
+                <path d="M 152 159 Q 155 250 151 360" />
+                <path d="M 166 156 Q 164 254 167 358" />
+                <path d="M 180 152 Q 182 248 179 356" />
+                <path d="M 193 148 Q 191 244 192 352" />
+              </g>
+              <g stroke="rgba(255, 210, 156, 0.06)" stroke-width="0.9" fill="none">
+                <path d="M 116 156 Q 115 248 117 359" />
+                <path d="M 129 159 Q 131 252 129 361" />
+                <path d="M 144 160 Q 142 254 145 361" />
+              </g>
+
+              <!-- 竹节微凸弧线 -->
+              <path d="M 72 248 A 68 18 0 0 0 208 248" fill="none" stroke="rgba(20, 8, 3, 0.34)" stroke-width="3" />
+              <path d="M 72 245.5 A 68 18 0 0 0 208 245.5" fill="none" stroke="rgba(255, 210, 152, 0.1)" stroke-width="1.2" />
+
+              <!-- 纵向环境暗部 -->
+              <rect x="64" y="138" width="152" height="232" fill="url(#bodyVerticalShade)" />
+            </g>
+
+            <!-- 上部深铜色加固箍环 -->
+            <g>
+              <path d="M 70.6 173 A 69.4 20.5 0 0 0 209.4 173 L 208.9 187.5 A 68.9 20.2 0 0 1 71.1 187.5 Z" fill="url(#bronzeGrad)" />
+              <path d="M 70.6 173 A 69.4 20.5 0 0 0 209.4 173" fill="none" stroke="rgba(255, 224, 168, 0.36)" stroke-width="1" />
+              <path d="M 71.1 187.5 A 68.9 20.2 0 0 0 208.9 187.5" fill="none" stroke="rgba(12, 6, 2, 0.65)" stroke-width="1.2" />
+              <circle cx="82" cy="187" r="2.1" fill="url(#rivetGrad)" />
+              <circle cx="109" cy="196.5" r="2.2" fill="url(#rivetGrad)" />
+              <circle cx="140" cy="200" r="2.3" fill="url(#rivetGrad)" />
+              <circle cx="171" cy="196.5" r="2.2" fill="url(#rivetGrad)" />
+              <circle cx="198" cy="187" r="2.1" fill="url(#rivetGrad)" />
+            </g>
+
+            <!-- 下部深铜色加固箍环 -->
+            <g>
+              <path d="M 75.2 315 A 64.8 19.2 0 0 0 204.8 315 L 204.3 329 A 64.3 19 0 0 1 75.7 329 Z" fill="url(#bronzeGrad)" />
+              <path d="M 75.2 315 A 64.8 19.2 0 0 0 204.8 315" fill="none" stroke="rgba(255, 224, 168, 0.32)" stroke-width="1" />
+              <path d="M 75.7 329 A 64.3 19 0 0 0 204.3 329" fill="none" stroke="rgba(12, 6, 2, 0.72)" stroke-width="1.2" />
+              <circle cx="86" cy="328.5" r="2.1" fill="url(#rivetGrad)" />
+              <circle cx="111" cy="337" r="2.2" fill="url(#rivetGrad)" />
+              <circle cx="140" cy="340.5" r="2.3" fill="url(#rivetGrad)" />
+              <circle cx="169" cy="337" r="2.2" fill="url(#rivetGrad)" />
+              <circle cx="194" cy="328.5" r="2.1" fill="url(#rivetGrad)" />
+            </g>
+
+            <!-- 签筒前口沿厚度与高光 -->
+            <path d="M 70 144 A 70 21 0 0 0 210 144 L 204 144.5 A 64 17.2 0 0 1 76 144.5 Z" fill="url(#rimGrad)" />
+            <path d="M 70 144 A 70 21 0 0 0 210 144" fill="none" stroke="rgba(255, 226, 184, 0.34)" stroke-width="1" />
+            <path d="M 76 144.5 A 64 17.2 0 0 0 204 144.5" fill="none" stroke="rgba(16, 7, 3, 0.62)" stroke-width="1" />
+
+            <!-- 筒底微弱反光描边 -->
+            <path d="M 76 342 A 64 19 0 0 0 204 342" fill="none" stroke="rgba(12, 5, 2, 0.78)" stroke-width="1.4" />
+
+            <!-- 中央竖排「绩效求签」红底金字木牌 -->
+            <g>
+              <rect x="119" y="211" width="46" height="98" rx="4" fill="rgba(10, 4, 1, 0.52)" />
+              <rect x="117" y="208" width="46" height="98" rx="4" fill="url(#plaqueGrad)" stroke="url(#plaqueGold)" stroke-width="1.8" />
+              <rect x="121" y="212" width="38" height="90" rx="2" fill="none" stroke="rgba(240, 208, 144, 0.48)" stroke-width="0.8" />
+              <circle cx="140" cy="216" r="1.4" fill="url(#rivetGrad)" />
+              <circle cx="140" cy="298" r="1.4" fill="url(#rivetGrad)" />
+              <text x="140" y="234" text-anchor="middle" fill="#f3d89f" font-size="16" font-weight="600" style="font-family: 'Kaiti SC','STKaiti','KaiTi','Songti SC',serif; text-shadow: 0 1px 2px rgba(0,0,0,0.6);">绩</text>
+              <text x="140" y="253" text-anchor="middle" fill="#f3d89f" font-size="16" font-weight="600" style="font-family: 'Kaiti SC','STKaiti','KaiTi','Songti SC',serif; text-shadow: 0 1px 2px rgba(0,0,0,0.6);">效</text>
+              <text x="140" y="272" text-anchor="middle" fill="#f3d89f" font-size="16" font-weight="600" style="font-family: 'Kaiti SC','STKaiti','KaiTi','Songti SC',serif; text-shadow: 0 1px 2px rgba(0,0,0,0.6);">求</text>
+              <text x="140" y="291" text-anchor="middle" fill="#f3d89f" font-size="16" font-weight="600" style="font-family: 'Kaiti SC','STKaiti','KaiTi','Songti SC',serif; text-shadow: 0 1px 2px rgba(0,0,0,0.6);">签</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-hint">轻点签筒摇晃 · 停手片刻即落签</p>
+  </main>
+
+  <!-- 做旧宣纸签文结果弹窗 -->
+  <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="gradeText">
+    <article class="paper-card">
+      <div class="paper-outer">
+        <div class="paper-inner">
+          <div class="lot-rank" id="lotRank">中平签</div>
+          <div class="lot-label">年度绩效评定</div>
+          <div class="grade-display grade-Bm" id="gradeText">B-</div>
+          <div class="paper-divider" aria-hidden="true"></div>
+          <p class="lot-poem" id="lotPoem"></p>
+          <p class="lot-meaning" id="lotMeaning"></p>
+
+          <!-- 仿古印章 -->
+          <div class="seal-stamp" aria-hidden="true">
+            <span>考</span><span>评</span>
+            <span>之</span><span>印</span>
+          </div>
+
+          <div class="card-actions">
+            <button class="action-btn action-btn-secondary" id="saveBtn" type="button">保存签文图</button>
+            <button class="action-btn action-btn-secondary" id="copyBtn" type="button">复制链接</button>
+            <button class="action-btn action-btn-primary" id="resetBtn" type="button">收签再抽</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 签文图片预览弹窗（兼容微信/手机长按保存） -->
+  <div class="poster-modal" id="posterModal" role="dialog" aria-modal="true" aria-label="保存签文图片">
+    <img class="poster-img" id="posterImg" alt="年度绩效签文图" />
+    <p class="poster-tip">长按图片可保存至相册或转发好友</p>
+    <button class="poster-close" id="posterCloseBtn" type="button">关闭预览</button>
+  </div>
+
+  <!-- 轻量 Toast 提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 五个绩效等级与对应签文（含四句古风职场签诗）
+      const GRADES = ['C', 'B-', 'B+', 'A', 'A+'];
+      const LOT_DATA = {
+        'C': {
+          rank: '下签',
+          className: 'grade-C',
+          color: '#4d4a46',
+          poemLines: ['岁暮风急暂歇鞍，', '需求千改莫心寒。', '今日复盘藏锋去，', '明朝换道再登坛。'],
+          meaning: '一时起伏何足道，复盘沉淀正当时。理清重点、补齐短板，来年翻盘未为晚也。'
+        },
+        'B-': {
+          rank: '中平签',
+          className: 'grade-Bm',
+          color: '#7a5430',
+          poemLines: ['朝九晚六守安澜，', '周报如流水不干。', '虽无惊雷破长夜，', '稳住饭碗亦清欢。'],
+          meaning: '今年步履平实，本职安稳无虞。虽缺临门一脚，然根基犹在，静待下季发力。'
+        },
+        'B+': {
+          rank: '中上签',
+          className: 'grade-Bp',
+          color: '#9c3024',
+          poemLines: ['埋头耕耘不言苦，', '项目上线少烦忧。', '口碑渐佳风头起，', '再添一笔上高楼。'],
+          meaning: '辛勤付出已见回响，口碑与产出俱稳。再添几分锐气与亮点，前程更上层楼。'
+        },
+        'A': {
+          rank: '上签',
+          className: 'grade-A',
+          color: '#a8281c',
+          poemLines: ['关键时刻扛大旗，', '难题迎刃化春泥。', '年终嘉奖已在望，', '笑看群山脚下低。'],
+          meaning: '年度表现颇为亮眼，关键处扛得住事。年终嘉奖可期，亦宜戒骄戒躁、乘势而上。'
+        },
+        'A+': {
+          rank: '上上签',
+          className: 'grade-Ap',
+          color: '#9f7228',
+          poemLines: ['扶摇直上九重天，', '独领风骚冠群贤。', '晋升加薪双喜至，', '老板见君笑开颜。'],
+          meaning: '才干卓绝、功绩斐然，堪称团队中流砥柱。不仅年终厚赏，来年更迎宽广天地。'
+        }
+      };
+
+      // DOM 引用
+      const dustLayer = document.getElementById('dustLayer');
+      const cylinderWrap = document.getElementById('cylinderWrap');
+      const lotContainer = document.getElementById('lotContainer');
+      const sticksGroup = document.getElementById('sticksGroup');
+      const drawnStick = document.getElementById('drawnStick');
+      const resultModal = document.getElementById('resultModal');
+      const lotRank = document.getElementById('lotRank');
+      const gradeText = document.getElementById('gradeText');
+      const lotPoem = document.getElementById('lotPoem');
+      const lotMeaning = document.getElementById('lotMeaning');
+      const saveBtn = document.getElementById('saveBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const posterModal = document.getElementById('posterModal');
+      const posterImg = document.getElementById('posterImg');
+      const posterCloseBtn = document.getElementById('posterCloseBtn');
+      const toastEl = document.getElementById('toast');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+
+      // 状态管理
+      let clickCount = 0;
+      let currentGrade = 'B-';
+      let settleTimer = null;
+      let shakeTimer = null;
+      let modalTimer = null;
+      let dropSoundTimer = null;
+      let toastTimer = null;
+      let isBusy = false; // 落签动画或结果展示期间锁定
+      let shakeDirection = 1;
+      let isMuted = false;
+      let audioCtx = null;
+      let audioUnlocked = false;
+      const stickNodes = [];
+
+      // 创建漂浮微光尘埃
+      function initDust() {
+        const fragment = document.createDocumentFragment();
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+          const mote = document.createElement('span');
+          mote.className = 'dust-mote';
+          const size = 1.5 + Math.random() * 2.8;
+          mote.style.width = size + 'px';
+          mote.style.height = size + 'px';
+          mote.style.left = (12 + Math.random() * 76) + '%';
+          mote.style.top = (14 + Math.random() * 72) + '%';
+          mote.style.animationDuration = (7 + Math.random() * 9) + 's';
+          mote.style.animationDelay = (-Math.random() * 14) + 's';
+          mote.style.setProperty('--drift-x', (Math.random() * 44 - 22).toFixed(1) + 'px');
+          mote.style.setProperty('--mote-opacity', (0.18 + Math.random() * 0.36).toFixed(2));
+          fragment.appendChild(mote);
+        }
+        dustLayer.appendChild(fragment);
+      }
+
+      // 在签筒内生成 24 根分层次的错落竹签
+      function initSticks() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const layers = [
+          { count: 8, yMin: 34, yMax: 60, bodyFill: 'url(#stickBack)', tipFill: 'url(#tipBack)', spread: 96, width: 7.4 },
+          { count: 8, yMin: 24, yMax: 52, bodyFill: 'url(#stickMid)', tipFill: 'url(#tipMid)', spread: 102, width: 7.9 },
+          { count: 8, yMin: 30, yMax: 58, bodyFill: 'url(#stickFront)', tipFill: 'url(#tipFront)', spread: 94, width: 8.4 }
+        ];
+
+        layers.forEach((layer, layerIdx) => {
+          for (let i = 0; i < layer.count; i++) {
+            const ratio = layer.count === 1 ? 0.5 : i / (layer.count - 1);
+            const jitter = (Math.random() - 0.5) * 6;
+            const cx = 140 - layer.spread / 2 + ratio * layer.spread + jitter;
+            const topY = layer.yMin + Math.random() * (layer.yMax - layer.yMin);
+            const height = 168 - topY;
+            const w = layer.width;
+            const baseAngle = (ratio - 0.5) * 18 + (Math.random() - 0.5) * 5;
+
+            const outerG = document.createElementNS(svgNS, 'g');
+            outerG.setAttribute('transform', `translate(${cx.toFixed(1)}, 154) rotate(${baseAngle.toFixed(1)})`);
+
+            const innerG = document.createElementNS(svgNS, 'g');
+            innerG.setAttribute('class', 'stick-item');
+
+            const bodyRect = document.createElementNS(svgNS, 'rect');
+            bodyRect.setAttribute('x', (-w / 2).toFixed(2));
+            bodyRect.setAttribute('y', (-height).toFixed(1));
+            bodyRect.setAttribute('width', w.toFixed(2));
+            bodyRect.setAttribute('height', (height + 16).toFixed(1));
+            bodyRect.setAttribute('rx', '2.6');
+            bodyRect.setAttribute('fill', layer.bodyFill);
+            bodyRect.setAttribute('stroke', 'rgba(38, 18, 6, 0.42)');
+            bodyRect.setAttribute('stroke-width', '0.55');
+
+            const tipRect = document.createElementNS(svgNS, 'rect');
+            tipRect.setAttribute('x', (-w / 2 + 0.15).toFixed(2));
+            tipRect.setAttribute('y', (-height).toFixed(1));
+            tipRect.setAttribute('width', (w - 0.3).toFixed(2));
+            tipRect.setAttribute('height', (15 + (layerIdx % 2) * 3).toFixed(1));
+            tipRect.setAttribute('rx', '2.4');
+            tipRect.setAttribute('fill', layer.tipFill);
+
+            const grainLine = document.createElementNS(svgNS, 'line');
+            grainLine.setAttribute('x1', '0');
+            grainLine.setAttribute('y1', (-height + 20).toFixed(1));
+            grainLine.setAttribute('x2', '0');
+            grainLine.setAttribute('y2', '-4');
+            grainLine.setAttribute('stroke', 'rgba(72, 42, 16, 0.16)');
+            grainLine.setAttribute('stroke-width', '0.6');
+
+            innerG.appendChild(bodyRect);
+            innerG.appendChild(tipRect);
+            innerG.appendChild(grainLine);
+            outerG.appendChild(innerG);
+            sticksGroup.appendChild(outerG);
+            stickNodes.push(innerG);
+          }
+        });
+      }
+
+      // 初始化或唤醒 Web Audio API（兼容 iOS Safari 与微信内置浏览器）
+      function ensureAudio() {
+        if (isMuted) return null;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          if (!audioUnlocked && audioCtx) {
+            const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
+            const src = audioCtx.createBufferSource();
+            src.buffer = silentBuffer;
+            src.connect(audioCtx.destination);
+            src.start(0);
+            audioUnlocked = true;
+          }
+        } catch (err) {
+          return null;
+        }
+        return audioCtx;
+      }
+
+      // 微信内置浏览器自动预解锁音频
+      document.addEventListener('WeixinJSBridgeReady', () => {
+        ensureAudio();
+      }, false);
+
+      // 合成单次清脆竹签木质碰撞声
+      function scheduleBambooClack(ctx, startTime, volume, freq) {
+        const duration = 0.042;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const decay = Math.exp(-i / (bufferSize * 0.18));
+          data[i] = (Math.random() * 2 - 1) * decay;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(freq, startTime);
+        filter.Q.setValueAtTime(6.5, startTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(startTime);
+        noise.stop(startTime + duration + 0.01);
+
+        // 叠加短促木质共振音
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq * 0.62, startTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.36, startTime + 0.028);
+
+        const oscGain = ctx.createGain();
+        oscGain.gain.setValueAtTime(0.0001, startTime);
+        oscGain.gain.linearRampToValueAtTime(volume * 0.28, startTime + 0.002);
+        oscGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.03);
+
+        osc.connect(oscGain);
+        oscGain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 0.034);
+      }
+
+      // 播放一轮“哗啦啦”摇签音效
+      function playShakeSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const hits = 7 + Math.floor(Math.random() * 4);
+        for (let i = 0; i < hits; i++) {
+          const offset = i * 0.024 + Math.random() * 0.018;
+          const vol = (0.08 + Math.random() * 0.14) * (1 - i / (hits + 4));
+          const freq = 1450 + Math.random() * 1150;
+          scheduleBambooClack(ctx, now + offset, vol, freq);
+        }
+      }
+
+      // 播放竹签跃出落桌声
+      function playDropSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        scheduleBambooClack(ctx, now, 0.24, 1820);
+        scheduleBambooClack(ctx, now + 0.11, 0.14, 1620);
+        scheduleBambooClack(ctx, now + 0.18, 0.07, 1480);
+      }
+
+      // 触发签筒倾斜摇晃与竹签随机弹跳
+      function triggerShake() {
+        const cls = shakeDirection > 0 ? 'is-shaking-left' : 'is-shaking-right';
+        shakeDirection *= -1;
+
+        lotContainer.classList.remove('is-shaking-left', 'is-shaking-right');
+        cylinderWrap.classList.remove('is-shaking-left', 'is-shaking-right');
+        void lotContainer.offsetWidth; // 强制重排以重启连点动画
+
+        lotContainer.classList.add(cls);
+        cylinderWrap.classList.add(cls);
+
+        stickNodes.forEach((node) => {
+          const dx = (Math.random() - 0.5) * 7;
+          const dy = -(3 + Math.random() * 14);
+          const rot = (Math.random() - 0.5) * 9;
+          node.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+        });
+
+        window.clearTimeout(shakeTimer);
+        shakeTimer = window.setTimeout(() => {
+          lotContainer.classList.remove('is-shaking-left', 'is-shaking-right');
+          cylinderWrap.classList.remove('is-shaking-left', 'is-shaking-right');
+          stickNodes.forEach((node) => {
+            node.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          });
+        }, 240);
+
+        playShakeSound();
+      }
+
+      // 根据点击次数决定本轮绩效等级
+      function resolveGrade(count) {
+        if (count === 1 || count === 2) {
+          return 'B-';
+        }
+        if (count === 3) {
+          return 'B+';
+        }
+        const idx = Math.floor(Math.random() * GRADES.length);
+        return GRADES[idx];
+      }
+
+      // 停手后执行落签动画并展示签文
+      function finishDraw() {
+        if (isBusy || clickCount <= 0) return;
+        isBusy = true;
+
+        const grade = resolveGrade(clickCount);
+        drawnStick.classList.remove('is-rising');
+        void drawnStick.offsetWidth;
+        drawnStick.classList.add('is-rising');
+
+        const ctx = ensureAudio();
+        if (ctx) {
+          scheduleBambooClack(ctx, ctx.currentTime, 0.16, 2150);
+        }
+
+        dropSoundTimer = window.setTimeout(() => {
+          playDropSound();
+        }, 720);
+
+        modalTimer = window.setTimeout(() => {
+          showResult(grade);
+        }, 1020);
+      }
+
+      // 渲染并打开签文弹窗
+      function showResult(grade) {
+        currentGrade = grade;
+        const info = LOT_DATA[grade];
+        lotRank.textContent = info.rank;
+        gradeText.textContent = grade;
+        gradeText.className = 'grade-display ' + info.className;
+        lotPoem.textContent = info.poemLines.join('\n');
+        lotMeaning.textContent = info.meaning;
+        resultModal.classList.add('is-open');
+      }
+
+      // 显示轻量 Toast 提示
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove('is-show');
+        }, 2200);
+      }
+
+      // 自动换行绘制 Canvas 文本
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+        let line = '';
+        let currentY = y;
+        for (let i = 0; i < text.length; i++) {
+          const testLine = line + text[i];
+          if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+            ctx.fillText(line, x, currentY);
+            line = text[i];
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, currentY);
+        }
+      }
+
+      // 使用 HTML5 Canvas 在本地生成高清宣纸签文图
+      function generatePosterDataUrl(grade) {
+        const info = LOT_DATA[grade];
+        const canvas = document.createElement('canvas');
+        const W = 750;
+        const H = 1120;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // 宣纸底色渐变
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#f5ecd8');
+        bgGrad.addColorStop(0.5, '#efe1c4');
+        bgGrad.addColorStop(1, '#e5d2ab');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 细微宣纸纤维噪点
+        ctx.fillStyle = 'rgba(130, 96, 54, 0.035)';
+        for (let i = 0; i < 1600; i++) {
+          const nx = Math.random() * W;
+          const ny = Math.random() * H;
+          const nw = 1 + Math.random() * 2.5;
+          const nh = 1 + Math.random() * 2.5;
+          ctx.fillRect(nx, ny, nw, nh);
+        }
+
+        // 四周做旧暗角
+        const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.25, W / 2, H / 2, H * 0.68);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(138, 102, 56, 0.22)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+
+        // 传统双红线边框
+        ctx.strokeStyle = 'rgba(158, 42, 34, 0.78)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(38, 38, W - 76, H - 76);
+
+        ctx.strokeStyle = 'rgba(158, 42, 34, 0.44)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(50, 50, W - 100, H - 100);
+
+        const serifFont = '"Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif';
+        const kaiFont = '"Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif';
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // 顶部签位
+        ctx.fillStyle = '#8f2d25';
+        ctx.font = `600 32px ${serifFont}`;
+        ctx.fillText(info.rank.split('').join(' '), W / 2, 146);
+
+        ctx.strokeStyle = 'rgba(143, 45, 37, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 90, 178);
+        ctx.lineTo(W / 2 + 90, 178);
+        ctx.stroke();
+
+        // 副标题
+        ctx.fillStyle = 'rgba(92, 75, 60, 0.8)';
+        ctx.font = `400 24px ${serifFont}`;
+        ctx.fillText('年 度 绩 效 评 定', W / 2, 224);
+
+        // 中央大号绩效等级
+        if (grade === 'A+') {
+          const goldGrad = ctx.createLinearGradient(W / 2 - 80, 290, W / 2 + 80, 470);
+          goldGrad.addColorStop(0, '#8c6220');
+          goldGrad.addColorStop(0.45, '#c49235');
+          goldGrad.addColorStop(1, '#7d5416');
+          ctx.fillStyle = goldGrad;
+        } else {
+          ctx.fillStyle = info.color;
+        }
+        ctx.font = `700 205px ${kaiFont}`;
+        ctx.fillText(grade, W / 2, 388);
+
+        // 分隔线
+        const lineGrad = ctx.createLinearGradient(140, 0, W - 140, 0);
+        lineGrad.addColorStop(0, 'rgba(158, 42, 34, 0)');
+        lineGrad.addColorStop(0.25, 'rgba(158, 42, 34, 0.42)');
+        lineGrad.addColorStop(0.75, 'rgba(158, 42, 34, 0.42)');
+        lineGrad.addColorStop(1, 'rgba(158, 42, 34, 0)');
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(140, 518);
+        ctx.lineTo(W - 140, 518);
+        ctx.stroke();
+
+        // 四句签诗
+        ctx.fillStyle = '#2c2019';
+        ctx.font = `500 40px ${kaiFont}`;
+        info.poemLines.forEach((line, idx) => {
+          ctx.fillText(line.split('').join(' '), W / 2, 594 + idx * 62);
+        });
+
+        // 白话解签
+        ctx.fillStyle = '#5c4b3c';
+        ctx.font = `400 27px ${serifFont}`;
+        drawWrappedText(ctx, info.meaning, W / 2, 872, 510, 44);
+
+        // 仿古朱砂印章
+        ctx.save();
+        ctx.translate(W - 138, 792);
+        ctx.rotate(-0.18);
+        ctx.strokeStyle = 'rgba(168, 38, 30, 0.8)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(-42, -42, 84, 84);
+        ctx.fillStyle = 'rgba(168, 38, 30, 0.82)';
+        ctx.font = `700 28px ${kaiFont}`;
+        ctx.fillText('考', -18, -16);
+        ctx.fillText('评', 18, -16);
+        ctx.fillText('之', -18, 18);
+        ctx.fillText('印', 18, 18);
+        ctx.restore();
+
+        // 底部时间戳与落款
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const stamp = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        ctx.fillStyle = 'rgba(110, 88, 66, 0.68)';
+        ctx.font = `400 20px ${serifFont}`;
+        ctx.fillText(`年度绩效求签 · ${stamp}`, W / 2, H - 88);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      // 保存签文图：桌面端自动触发下载，同时展示可长按保存的预览图
+      function handleSavePoster() {
+        try {
+          const dataUrl = generatePosterDataUrl(currentGrade);
+          posterImg.src = dataUrl;
+          posterModal.classList.add('is-open');
+
+          const isMobile = /Android|iPhone|iPad|iPod|MicroMessenger/i.test(navigator.userAgent);
+          if (!isMobile) {
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `年度绩效签文-${currentGrade}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('签文图已开始下载');
+          }
+        } catch (err) {
+          showToast('生成图片失败，请稍后重试');
+        }
+      }
+
+      // 复制当前页面链接（含 execCommand 降级方案）
+      function handleCopyLink() {
+        const url = window.location.href;
+        const fallbackCopy = () => {
+          try {
+            const textarea = document.createElement('textarea');
+            textarea.value = url;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, url.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(ok ? '链接已复制，快发给同事试试' : '复制失败，请手动复制浏览器地址');
+          } catch (err) {
+            showToast('复制失败，请手动复制浏览器地址');
+          }
+        };
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(url)
+              .then(() => showToast('链接已复制，快发给同事试试'))
+              .catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        } catch (err) {
+          fallbackCopy();
+        }
+      }
+
+      // 收签再抽，重置所有状态
+      function resetAll() {
+        posterModal.classList.remove('is-open');
+        resultModal.classList.remove('is-open');
+        window.clearTimeout(settleTimer);
+        window.clearTimeout(shakeTimer);
+        window.clearTimeout(modalTimer);
+        window.clearTimeout(dropSoundTimer);
+        drawnStick.classList.remove('is-rising');
+        lotContainer.classList.remove('is-shaking-left', 'is-shaking-right');
+        cylinderWrap.classList.remove('is-shaking-left', 'is-shaking-right');
+        stickNodes.forEach((node) => {
+          node.style.transform = 'translate(0px, 0px) rotate(0deg)';
+        });
+        clickCount = 0;
+        isBusy = false;
+      }
+
+      // 处理用户点击/轻触签筒
+      function handleContainerClick() {
+        if (isBusy) return;
+        ensureAudio();
+        clickCount += 1;
+        triggerShake();
+
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(finishDraw, 850);
+      }
+
+      // 事件绑定（兼容鼠标与手机触控，避免双击重复触发）
+      let lastPointerTime = 0;
+      lotContainer.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        lastPointerTime = Date.now();
+        handleContainerClick();
+      });
+
+      lotContainer.addEventListener('click', () => {
+        if (Date.now() - lastPointerTime < 400) return;
+        handleContainerClick();
+      });
+
+      lotContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleContainerClick();
+        }
+      });
+
+      saveBtn.addEventListener('click', handleSavePoster);
+      copyBtn.addEventListener('click', handleCopyLink);
+      resetBtn.addEventListener('click', resetAll);
+      posterCloseBtn.addEventListener('click', () => posterModal.classList.remove('is-open'));
+      posterModal.addEventListener('click', (e) => {
+        if (e.target === posterModal) posterModal.classList.remove('is-open');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (posterModal.classList.contains('is-open')) {
+            posterModal.classList.remove('is-open');
+          } else if (resultModal.classList.contains('is-open')) {
+            resetAll();
+          }
+        }
+      });
+
+      soundBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        soundIconOn.classList.toggle('is-hidden', isMuted);
+        soundIconOff.classList.toggle('is-hidden', !isMuted);
+        if (!isMuted) {
+          ensureAudio();
+          showToast('已开启音效');
+        } else {
+          showToast('已静音');
+        }
+      });
+
+      // 页面初始化
+      initDust();
+      initSticks();
+    })();
+  </script>
+</body>
+</html>
